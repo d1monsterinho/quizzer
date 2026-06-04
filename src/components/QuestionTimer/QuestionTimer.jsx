@@ -1,6 +1,6 @@
 import {useState, useEffect} from 'react';
 
-function QuestionTimer({time, onTimeExpires}) {
+function QuestionTimer({answered, time, onTimeExpires}) {
     const [timeRemaining, setTimeRemaining] = useState(time);
 
     useEffect(() => {
@@ -17,7 +17,7 @@ function QuestionTimer({time, onTimeExpires}) {
     }, []);
 
     return (
-        <progress id="question-time" value={timeRemaining} max={time}/>
+        <progress className={answered} id="question-time" value={timeRemaining} max={time}/>
     )
 }
 
