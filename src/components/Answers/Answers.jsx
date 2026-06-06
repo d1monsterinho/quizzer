@@ -5,13 +5,14 @@ function Answers({answers, selectedAnswer, handleSelectAnswer, answerState}) {
     const shuffledAnswersRef = useRef();
 
     if (!shuffledAnswersRef.current) {
+        console.log('shuffling')
         shuffledAnswersRef.current = answers;
         shuffledAnswersRef.current.sort(() => Math.random() - 0.5);
     }
 
     return (
         <ul id="answers">
-            {answers.map(answer => {
+            {shuffledAnswersRef.current.map(answer => {
                 const isSelected = selectedAnswer === answer;
                 let answerButtonCssClass = '';
 
