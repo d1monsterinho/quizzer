@@ -1,8 +1,8 @@
 import {useState, useCallback} from 'react';
 
 import QUESTIONS from '../../questions.js';
-import quizCompletedImg from '../../assets/quiz-complete.png'
 import Question from "../Question/Question.jsx";
+import Summary from "../Summary/Summary.jsx";
 
 export const ANSWER_STATES = {
     notAnswered: '',
@@ -18,15 +18,6 @@ function Quiz() {
 
     const quizIsCompleted = currentQuestionIndex === QUESTIONS.length;
 
-    if (quizIsCompleted) {
-        return (
-            <div id="summary">
-                <img src={quizCompletedImg} alt="Quiz Completed Image with Trophy Icon"/>
-                <h2>Quiz Completed!</h2>
-            </div>
-        )
-    }
-
     function handleSelectAnswer(selectedAnswer) {
         setUserAnswers(prev => [...prev, selectedAnswer]);
     }
@@ -34,6 +25,10 @@ function Quiz() {
     const handleTimerExpires = useCallback(function handleTimerExpires() {
         setUserAnswers(prev => [...prev, null]);
     }, []);
+
+    if (quizIsCompleted) {
+        return <Summary userAnswers={userAnswers}/>
+    }
 
     return (
         <div id="quiz">
